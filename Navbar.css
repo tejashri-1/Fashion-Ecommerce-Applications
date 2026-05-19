@@ -1,0 +1,171 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 48px;
+  transition: all 0.4s ease;
+  color: var(--white);
+}
+.navbar.solid, .navbar.scrolled {
+  background: var(--white);
+  color: var(--black);
+  border-bottom: 1px solid var(--grey-border);
+  box-shadow: 0 2px 20px rgba(10,10,10,0.06);
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  transition: color var(--transition);  /* ✅ FIXED */
+}
+.nav-links-left {
+  display: flex;
+  gap: 32px;
+}
+.nav-links-left a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: opacity var(--transition);
+  position: relative;
+}
+.nav-links-left a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.nav-links-left a:hover { opacity: 1; }
+.nav-links-left a:hover::after { transform: scaleX(1); }
+
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+.nav-icon-btn {
+  position: relative;
+  display: flex; align-items: center;
+  padding: 4px;
+  color: inherit;
+  transition: opacity var(--transition);
+  background: none; border: none;
+}
+.nav-icon-btn:hover { opacity: 0.6; }
+.nav-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 16px; height: 16px;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 9px;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Search */
+.search-bar {
+  border-top: 1px solid var(--grey-border);
+  animation: fadeIn 0.2s ease;
+}
+.search-bar form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--black);
+  padding: 8px 0;
+}
+.search-bar input::placeholder { color: var(--grey); }
+.search-bar button {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+  padding: 8px 16px;
+  transition: color var(--transition);
+}
+.search-bar button:hover { color: var(--black); }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  background: none; border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: currentColor;
+  transition: all var(--transition);
+  transform-origin: center;
+}
+.nav-hamburger span.open:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-hamburger span.open:nth-child(2) { opacity: 0; }
+.nav-hamburger span.open:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 72px; left: 0;
+  width: 280px; height: calc(100vh - 72px);
+  background: var(--white);
+  z-index: 999;
+  padding: 32px 32px;
+  display: flex; flex-direction: column; gap: 0;
+  transform: translateX(-100%);
+  transition: transform var(--transition-slow);
+  border-right: 1px solid var(--grey-border);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-size: 24px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--grey-border);
+  color: var(--black);
+  opacity: 0.8;
+  transition: opacity var(--transition);
+}
+.mobile-menu a:hover { opacity: 1; }
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.4);
+  z-index: 998;
+  animation: fadeIn 0.2s ease;
+}
+
+@media (max-width: 900px) {
+  .navbar { padding: 0 20px; }
+  .nav-links-left { display: none; }
+  .nav-hamburger { display: flex; }
+}

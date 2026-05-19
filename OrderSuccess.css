@@ -1,0 +1,79 @@
+.order-success {
+  min-height: 100vh;
+  padding: 120px 24px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+}
+.success-container {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  background: var(--white);
+  padding: 64px 56px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.7s ease both;
+}
+.success-check {
+  width: 72px; height: 72px;
+  margin: 0 auto 32px;
+  color: var(--success);
+}
+.success-check svg { width: 100%; height: 100%; }
+.success-container h1 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+.success-subtitle { font-size: 15px; color: var(--grey); margin-bottom: 36px; line-height: 1.7; }
+
+.success-order-id {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--cream);
+  margin-bottom: 48px;
+}
+.success-order-id span { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--grey); }
+.success-order-id strong { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+
+.success-timeline {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 48px;
+  position: relative;
+}
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.timeline-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--grey-border);
+  background: var(--white);
+  margin-bottom: 10px;
+  z-index: 1;
+}
+.timeline-item.done .timeline-dot { border-color: var(--success); background: var(--success); }
+.timeline-line {
+  position: absolute;
+  top: 6px; left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--grey-border);
+}
+.timeline-item.done .timeline-line { background: var(--success); }
+.timeline-info { text-align: center; }
+.timeline-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.timeline-date { font-size: 11px; color: var(--grey); }
+
+.success-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
